@@ -1,0 +1,116 @@
+export default {
+  id: 'objects',
+  title: 'Objets',
+  icon: '🧩',
+  lessons: [
+    {
+      id: 'objects-1',
+      title: 'Créer et accéder',
+      xpReward: 15,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Créer un objet',
+          explanation: 'Un objet regroupe des données liées sous forme de paires clé/valeur.',
+          code: `const user = {\n  name: 'Alice',\n  age: 25\n}`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Accéder aux propriétés',
+          explanation: 'Utilise le point ou les crochets pour lire une propriété.',
+          code: `const user = { name: 'Bob', age: 30 }\nconst n = user.name\nconst a = user['age']`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — objets',
+          explanation: null,
+          code: `const product = {\n  title: 'Chaise',\n  price: 49,\n  stock: true\n}`,
+          mode: 'challenge',
+          timeLimit: 30,
+        },
+      ],
+    },
+    {
+      id: 'objects-2',
+      title: 'Destructuring',
+      xpReward: 20,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Destructuring basique',
+          explanation: 'Extrait des propriétés d\'un objet en une ligne.',
+          code: `const user = { name: 'Alice', age: 25 }\nconst { name, age } = user`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Renommer en destructurant',
+          explanation: 'Tu peux renommer une propriété au moment de la destructurer.',
+          code: `const { name: userName, age: userAge } = user`,
+          mode: 'reconstruct',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — destructuring',
+          explanation: null,
+          code: `const { title, price = 0 } = product\nconst label = \`\${title} — \${price}€\``,
+          mode: 'challenge',
+          timeLimit: 35,
+        },
+      ],
+    },
+    {
+      id: 'objects-3',
+      title: 'Spread et méthodes',
+      xpReward: 20,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Spread — fusionner des objets',
+          explanation: '... copie toutes les propriétés d\'un objet dans un autre.',
+          code: `const base = { role: 'user', active: true }\nconst admin = { ...base, role: 'admin' }`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Méthodes dans un objet',
+          explanation: 'Un objet peut contenir des fonctions, appelées méthodes.',
+          code: `const counter = {\n  count: 0,\n  increment() {\n    this.count++\n  }\n}`,
+          mode: 'reconstruct',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — spread',
+          explanation: null,
+          code: `const defaults = { theme: 'light', lang: 'fr' }\nconst settings = { ...defaults, theme: 'dark' }`,
+          mode: 'challenge',
+          timeLimit: 30,
+        },
+      ],
+    },
+  ],
+  quiz: [
+    {
+      type: 'mcq',
+      question: 'Comment accéder à la propriété `name` d\'un objet `user` ?',
+      options: ['user->name', 'user#name', 'user.name', 'user[name]'],
+      answer: 'user.name',
+      xpReward: 10,
+    },
+    {
+      type: 'truefalse',
+      question: 'Le destructuring crée de nouvelles variables à partir des propriétés d\'un objet.',
+      answer: true,
+      xpReward: 5,
+    },
+    {
+      type: 'mcq',
+      question: 'Que fait `{ ...obj }` ?',
+      options: ['Supprime l\'objet', 'Copie les propriétés de l\'objet', 'Convertit l\'objet en tableau', 'Gèle l\'objet'],
+      answer: 'Copie les propriétés de l\'objet',
+      xpReward: 10,
+    },
+  ],
+}

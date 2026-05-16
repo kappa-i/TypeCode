@@ -1,0 +1,116 @@
+export default {
+  id: 'arrays',
+  title: 'Arrays',
+  icon: '🗂',
+  lessons: [
+    {
+      id: 'arrays-1',
+      title: 'Créer et accéder',
+      xpReward: 15,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Créer un tableau',
+          explanation: 'Les tableaux stockent plusieurs valeurs. L\'index commence à 0.',
+          code: `const fruits = ['pomme', 'kiwi', 'mangue']\nconst first = fruits[0]`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'push et pop',
+          explanation: 'push ajoute à la fin, pop retire le dernier élément.',
+          code: `const nums = [1, 2, 3]\nnums.push(4)\nconst last = nums.pop()`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — tableaux',
+          explanation: null,
+          code: `const items = ['a', 'b', 'c']\nconst second = items[1]\nconst len = items.length`,
+          mode: 'challenge',
+          timeLimit: 30,
+        },
+      ],
+    },
+    {
+      id: 'arrays-2',
+      title: 'map et filter',
+      xpReward: 20,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'map — transformer chaque élément',
+          explanation: 'map retourne un nouveau tableau avec chaque élément transformé.',
+          code: `const nums = [1, 2, 3]\nconst doubled = nums.map(n => n * 2)`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'filter — garder certains éléments',
+          explanation: 'filter retourne les éléments pour lesquels la fonction retourne true.',
+          code: `const nums = [1, 2, 3, 4, 5]\nconst evens = nums.filter(n => n % 2 === 0)`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — map et filter',
+          explanation: null,
+          code: `const scores = [12, 8, 17, 5, 14]\nconst passing = scores.filter(s => s >= 10)\nconst doubled = passing.map(s => s * 2)`,
+          mode: 'challenge',
+          timeLimit: 40,
+        },
+      ],
+    },
+    {
+      id: 'arrays-3',
+      title: 'reduce et spread',
+      xpReward: 20,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'reduce — accumuler une valeur',
+          explanation: 'reduce parcourt le tableau et accumule un résultat.',
+          code: `const nums = [1, 2, 3, 4]\nconst sum = nums.reduce((acc, n) => acc + n, 0)`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Spread operator',
+          explanation: '... copie les éléments d\'un tableau dans un autre.',
+          code: `const a = [1, 2, 3]\nconst b = [...a, 4, 5]`,
+          mode: 'reconstruct',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — chaîner les méthodes',
+          explanation: null,
+          code: `const result = [1, 2, 3, 4, 5]\n  .filter(n => n % 2 !== 0)\n  .map(n => n * 10)`,
+          mode: 'challenge',
+          timeLimit: 40,
+        },
+      ],
+    },
+  ],
+  quiz: [
+    {
+      type: 'mcq',
+      question: 'Quel index a le premier élément d\'un tableau ?',
+      options: ['1', '0', '-1', 'undefined'],
+      answer: '0',
+      xpReward: 10,
+    },
+    {
+      type: 'truefalse',
+      question: '`map()` modifie le tableau original.',
+      answer: false,
+      xpReward: 5,
+    },
+    {
+      type: 'mcq',
+      question: 'Que fait `reduce()` ?',
+      options: ['Filtre les éléments', 'Transforme chaque élément', 'Accumule une valeur unique', 'Trie le tableau'],
+      answer: 'Accumule une valeur unique',
+      xpReward: 10,
+    },
+  ],
+}

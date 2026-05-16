@@ -1,0 +1,116 @@
+export default {
+  id: 'async',
+  title: 'Async / Await',
+  icon: '⏳',
+  lessons: [
+    {
+      id: 'async-1',
+      title: 'Promises',
+      xpReward: 20,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Créer une Promise',
+          explanation: 'Une Promise représente une valeur qui sera disponible plus tard.',
+          code: `const p = new Promise((resolve, reject) => {\n  resolve('ok')\n})`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: '.then() et .catch()',
+          explanation: '.then() gère le succès, .catch() gère l\'erreur.',
+          code: `fetch('/api/data')\n  .then(res => res.json())\n  .catch(err => console.error(err))`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — Promise',
+          explanation: null,
+          code: `fetch('/api/user')\n  .then(res => res.json())\n  .then(data => console.log(data))\n  .catch(err => console.error(err))`,
+          mode: 'challenge',
+          timeLimit: 45,
+        },
+      ],
+    },
+    {
+      id: 'async-2',
+      title: 'async / await',
+      xpReward: 20,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'async / await basique',
+          explanation: 'await attend qu\'une Promise se résolve avant de continuer.',
+          code: `async function getData() {\n  const res = await fetch(url)\n  return res.json()\n}`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'try / catch avec await',
+          explanation: 'try/catch intercepte les erreurs des Promises avec async/await.',
+          code: `async function load() {\n  try {\n    const res = await fetch(url)\n    return res.json()\n  } catch (err) {\n    console.error(err)\n  }\n}`,
+          mode: 'reconstruct',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — async/await',
+          explanation: null,
+          code: `async function getUser(id) {\n  const res = await fetch(\`/users/\${id}\`)\n  return res.json()\n}`,
+          mode: 'challenge',
+          timeLimit: 40,
+        },
+      ],
+    },
+    {
+      id: 'async-3',
+      title: 'Promise.all et Promise.race',
+      xpReward: 25,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Promise.all',
+          explanation: 'Promise.all attend que toutes les Promises soient résolues.',
+          code: `const [users, posts] = await Promise.all([\n  fetch('/users').then(r => r.json()),\n  fetch('/posts').then(r => r.json())\n])`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Promise.race',
+          explanation: 'Promise.race retourne la première Promise résolue.',
+          code: `const result = await Promise.race([\n  fetch('/api/fast'),\n  fetch('/api/slow')\n])`,
+          mode: 'reconstruct',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — Promise.all',
+          explanation: null,
+          code: `async function loadAll() {\n  const [a, b] = await Promise.all([fetchA(), fetchB()])\n  return { a, b }\n}`,
+          mode: 'challenge',
+          timeLimit: 45,
+        },
+      ],
+    },
+  ],
+  quiz: [
+    {
+      type: 'mcq',
+      question: 'Que représente une Promise ?',
+      options: ['Une erreur', 'Un callback', 'Une valeur disponible dans le futur', 'Une boucle asynchrone'],
+      answer: 'Une valeur disponible dans le futur',
+      xpReward: 10,
+    },
+    {
+      type: 'truefalse',
+      question: '`async/await` est une syntaxe alternative aux Promises, pas un remplacement.',
+      answer: true,
+      xpReward: 5,
+    },
+    {
+      type: 'mcq',
+      question: 'Que fait `Promise.all([p1, p2])` ?',
+      options: ['Retourne la première Promise résolue', 'Attend que toutes les Promises soient résolues', 'Ignore les erreurs', 'Annule les Promises en cours'],
+      answer: 'Attend que toutes les Promises soient résolues',
+      xpReward: 10,
+    },
+  ],
+}

@@ -1,0 +1,116 @@
+export default {
+  id: 'functions',
+  title: 'Fonctions',
+  icon: '⚡',
+  lessons: [
+    {
+      id: 'functions-1',
+      title: 'Déclaration et return',
+      xpReward: 15,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Déclarer une fonction',
+          explanation: 'Une fonction regroupe du code réutilisable.',
+          code: `function greet(name) {\n  return 'Hello ' + name\n}`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Plusieurs paramètres',
+          explanation: 'Une fonction peut recevoir autant de paramètres que nécessaire.',
+          code: `function add(a, b) {\n  return a + b\n}`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — fonction',
+          explanation: null,
+          code: `function max(a, b) {\n  return a > b ? a : b\n}`,
+          mode: 'challenge',
+          timeLimit: 30,
+        },
+      ],
+    },
+    {
+      id: 'functions-2',
+      title: 'Arrow functions',
+      xpReward: 15,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Arrow function implicite',
+          explanation: 'Sans accolades, le résultat est retourné automatiquement.',
+          code: `const double = n => n * 2`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Arrow function avec bloc',
+          explanation: 'Avec des accolades, il faut écrire return explicitement.',
+          code: `const add = (a, b) => {\n  return a + b\n}`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — arrow functions',
+          explanation: null,
+          code: `const square = n => n * n\nconst isEven = n => n % 2 === 0`,
+          mode: 'challenge',
+          timeLimit: 30,
+        },
+      ],
+    },
+    {
+      id: 'functions-3',
+      title: 'Paramètres avancés',
+      xpReward: 20,
+      exercises: [
+        {
+          id: 'ex-1',
+          concept: 'Paramètre par défaut',
+          explanation: 'Un paramètre peut avoir une valeur par défaut si rien n\'est passé.',
+          code: `const greet = (name = 'monde') => {\n  return \`Bonjour \${name}\`\n}`,
+          mode: 'guided',
+        },
+        {
+          id: 'ex-2',
+          concept: 'Rest parameters',
+          explanation: '...args regroupe tous les arguments restants dans un tableau.',
+          code: `function sum(...nums) {\n  return nums.reduce((a, b) => a + b, 0)\n}`,
+          mode: 'reconstruct',
+        },
+        {
+          id: 'ex-3',
+          concept: 'Challenge — paramètres',
+          explanation: null,
+          code: `const multiply = (a, b = 2) => a * b`,
+          mode: 'challenge',
+          timeLimit: 25,
+        },
+      ],
+    },
+  ],
+  quiz: [
+    {
+      type: 'mcq',
+      question: 'Que retourne une arrow function sans accolades ?',
+      options: ['undefined', 'null', 'La valeur de l\'expression', 'Une Promise'],
+      answer: 'La valeur de l\'expression',
+      xpReward: 10,
+    },
+    {
+      type: 'truefalse',
+      question: '`...args` dans les paramètres regroupe les arguments restants dans un tableau.',
+      answer: true,
+      xpReward: 5,
+    },
+    {
+      type: 'mcq',
+      question: 'Comment déclarer un paramètre avec une valeur par défaut ?',
+      options: ['function f(x = 0)', 'function f(x: 0)', 'function f(x || 0)', 'function f(x ?? 0)'],
+      answer: 'function f(x = 0)',
+      xpReward: 10,
+    },
+  ],
+}
